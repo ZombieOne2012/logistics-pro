@@ -18,7 +18,7 @@ st.set_page_config(
 )
 
 # -----------------------------
-# ESTILO VISUAL RESPONSIVO
+# ESTILOS CSS
 # -----------------------------
 
 st.markdown(
@@ -37,43 +37,18 @@ st.markdown(
         color: #3f2a4d !important;
     }
 
-    h1 {
-        color: #9b3f73;
-        font-weight: 800;
-    }
-
-    h2, h3 {
-        color: #4a3f55;
-        font-weight: 700;
+    h1, h2, h3 {
+        color: #4a3f55 !important;
+        font-weight: 800 !important;
     }
 
     p, label, span {
-        color: #3f3448;
-    }
-
-    .main-card {
-        background-color: rgba(255, 255, 255, 0.97);
-        padding: 24px;
-        border-radius: 24px;
-        box-shadow: 0px 8px 24px rgba(155, 63, 115, 0.15);
-        margin-bottom: 20px;
-        border: 1px solid #f3d1e3;
-        color: #3f3448;
-    }
-
-    .soft-card {
-        background-color: rgba(255, 255, 255, 0.97);
-        padding: 20px;
-        border-radius: 20px;
-        box-shadow: 0px 6px 18px rgba(126, 87, 194, 0.12);
-        border: 1px solid #ead7ff;
-        margin-bottom: 15px;
-        color: #3f3448;
+        color: #3f3448 !important;
     }
 
     .title-box {
         background: linear-gradient(90deg, #f8c8dc, #d8b4f8);
-        padding: 26px;
+        padding: 28px;
         border-radius: 25px;
         text-align: center;
         box-shadow: 0px 8px 24px rgba(155, 63, 115, 0.18);
@@ -83,13 +58,31 @@ st.markdown(
     .title-box h1 {
         color: #ffffff !important;
         font-size: 44px;
-        margin-bottom: 5px;
+        margin-bottom: 8px;
     }
 
     .title-box p {
         color: #ffffff !important;
         font-size: 18px;
         margin-top: 0px;
+    }
+
+    .card {
+        background-color: rgba(255, 255, 255, 0.97);
+        padding: 24px;
+        border-radius: 24px;
+        box-shadow: 0px 8px 24px rgba(155, 63, 115, 0.15);
+        margin-bottom: 20px;
+        border: 1px solid #f3d1e3;
+    }
+
+    .mini-card {
+        background-color: rgba(255, 255, 255, 0.97);
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0px 6px 18px rgba(126, 87, 194, 0.12);
+        border: 1px solid #ead7ff;
+        margin-bottom: 15px;
     }
 
     .stButton > button {
@@ -156,18 +149,17 @@ st.markdown(
         color: #3f3448 !important;
     }
 
-    .footer {
-        text-align: center;
-        color: #7d4c98;
-        font-size: 14px;
-        margin-top: 30px;
-    }
-
     iframe {
         border-radius: 18px;
     }
 
-    /* Ajustes especiales para celular */
+    .footer {
+        text-align: center;
+        color: #7d4c98 !important;
+        font-size: 14px;
+        margin-top: 30px;
+    }
+
     @media only screen and (max-width: 768px) {
         .block-container {
             padding-left: 1rem !important;
@@ -189,24 +181,24 @@ st.markdown(
             font-size: 14px !important;
         }
 
-        .main-card {
+        .card {
             padding: 18px;
             border-radius: 18px;
         }
 
-        .soft-card {
+        .mini-card {
             padding: 16px;
             border-radius: 16px;
-        }
-
-        div[data-testid="stMetric"] {
-            margin-bottom: 12px;
         }
 
         div[data-testid="column"] {
             width: 100% !important;
             flex: 1 1 100% !important;
             min-width: 100% !important;
+        }
+
+        div[data-testid="stMetric"] {
+            margin-bottom: 12px;
         }
 
         h1 {
@@ -231,7 +223,7 @@ st.markdown(
 )
 
 # -----------------------------
-# CONFIGURACIÓN INICIAL
+# VARIABLES DE SESIÓN
 # -----------------------------
 
 geolocator = Nominatim(user_agent="logistics_pro_app")
@@ -249,6 +241,30 @@ if "envios" not in st.session_state:
 # -----------------------------
 # FUNCIONES
 # -----------------------------
+
+def encabezado(titulo, subtitulo):
+    st.markdown(
+        f"""
+        <div class="title-box">
+            <h1>{titulo}</h1>
+            <p>{subtitulo}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
+
+def tarjeta_inicio(titulo, texto):
+    st.markdown(
+        f"""
+        <div class="mini-card">
+            <h3>{titulo}</h3>
+            <p>{texto}</p>
+        </div>
+        """,
+        unsafe_allow_html=True
+    )
+
 
 def obtener_coordenadas(lugar):
     try:
@@ -363,86 +379,57 @@ st.sidebar.write("Carrera: Logística")
 
 
 # -----------------------------
-# PÁGINA DE INICIO
+# PÁGINA INICIO
 # -----------------------------
 
 if pagina == "Inicio":
-    st.markdown(
-        """
-        <div class="title-box">
-            <h1>Logistics Pro</h1>
-            <p>Aplicación web para la planeación de rutas logísticas</p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    encabezado(
+        "Logistics Pro",
+        "Aplicación web para la planeación de rutas logísticas"
     )
 
-    st.markdown(
-        """
-        <div class="main-card">
-            <h3>Bienvenida</h3>
-            <p>
-            Logistics Pro es una aplicación web diseñada para apoyar la planeación de entregas
-            mediante el cálculo de rutas, tiempos aproximados, distancias y costos estimados de envío.
-            </p>
-            <p>
-            Su objetivo es brindar una herramienta visual, sencilla y práctica para empresas o clientes
-            que desean conocer información básica antes de realizar un traslado logístico.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    st.markdown('<div class="card">', unsafe_allow_html=True)
+    st.subheader("Bienvenida")
+    st.write(
+        "Logistics Pro es una aplicación web diseñada para apoyar la planeación de entregas "
+        "mediante el cálculo de rutas, tiempos aproximados, distancias y costos estimados de envío."
     )
+    st.write(
+        "Su objetivo es brindar una herramienta visual, sencilla y práctica para empresas o clientes "
+        "que desean conocer información básica antes de realizar un traslado logístico."
+    )
+    st.markdown('</div>', unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
-        st.markdown(
-            """
-            <div class="soft-card">
-                <h3>🗺️ Rutas</h3>
-                <p>Permite ingresar un punto de origen y destino para visualizar una ruta sugerida.</p>
-            </div>
-            """,
-            unsafe_allow_html=True
+        tarjeta_inicio(
+            "🗺️ Rutas",
+            "Permite ingresar un punto de origen y destino para visualizar una ruta sugerida."
         )
 
     with col2:
-        st.markdown(
-            """
-            <div class="soft-card">
-                <h3>💗 Costos</h3>
-                <p>Calcula un costo aproximado de envío según distancia, unidad, carga y prioridad.</p>
-            </div>
-            """,
-            unsafe_allow_html=True
+        tarjeta_inicio(
+            "💗 Costos",
+            "Calcula un costo aproximado de envío según distancia, unidad, carga y prioridad."
         )
 
     with col3:
-        st.markdown(
-            """
-            <div class="soft-card">
-                <h3>📦 Envíos</h3>
-                <p>Permite simular el registro de clientes, paquetes y estado de entrega.</p>
-            </div>
-            """,
-            unsafe_allow_html=True
+        tarjeta_inicio(
+            "📦 Envíos",
+            "Permite simular el registro de clientes, paquetes y estado de entrega."
         )
 
-    st.markdown("### Objetivo del proyecto")
-
+    st.subheader("Objetivo del proyecto")
     st.info(
-        "Desarrollar una aplicación web sencilla que permita calcular rutas logísticas "
-        "entre un punto de origen y un punto de destino, mostrando distancia, tiempo estimado "
-        "y costo aproximado del envío."
+        "Desarrollar una aplicación web sencilla que permita calcular rutas logísticas entre un punto "
+        "de origen y un punto de destino, mostrando distancia, tiempo estimado y costo aproximado del envío."
     )
 
-    st.markdown("### Problema que atiende")
-
+    st.subheader("Problema que atiende")
     st.write(
         "En muchos negocios o empresas pequeñas, la planeación de entregas se realiza de forma manual, "
-        "lo que puede provocar retrasos, aumento en costos y poca claridad para el cliente. "
-        "Esta aplicación busca apoyar la toma de decisiones en el proceso de distribución."
+        "lo que puede provocar retrasos, aumento en costos y poca claridad para el cliente."
     )
 
 
@@ -451,17 +438,12 @@ if pagina == "Inicio":
 # -----------------------------
 
 elif pagina == "Calcular ruta y costo":
-    st.markdown(
-        """
-        <div class="title-box">
-            <h1>Ruta y costo</h1>
-            <p>Calcula distancia, tiempo estimado y precio aproximado del envío</p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    encabezado(
+        "Ruta y costo",
+        "Calcula distancia, tiempo estimado y precio aproximado del envío"
     )
 
-    st.markdown('<div class="main-card">', unsafe_allow_html=True)
+    st.markdown('<div class="card">', unsafe_allow_html=True)
 
     col1, col2 = st.columns(2)
 
@@ -565,7 +547,7 @@ elif pagina == "Calcular ruta y costo":
         with col_d:
             st.metric("Costo estimado", f"${datos['costo_total']:,.2f} MXN")
 
-        st.markdown("### Desglose del costo")
+        st.subheader("Desglose del costo")
 
         tabla_costos = pd.DataFrame({
             "Concepto": [
@@ -622,14 +604,13 @@ elif pagina == "Calcular ruta y costo":
             tooltip="Ruta sugerida"
         ).add_to(mapa)
 
-        st.markdown("### Mapa de la ruta sugerida")
-
+        st.subheader("Mapa de la ruta sugerida")
         st_folium(mapa, height=450, use_container_width=True)
 
         st.info(
-            "Nota: El costo mostrado es una estimación académica. En una empresa real "
-            "se podrían considerar casetas, combustible, tráfico, rendimiento del vehículo, "
-            "seguro de carga, maniobras y restricciones para unidades pesadas."
+            "Nota: El costo mostrado es una estimación académica. En una empresa real se podrían "
+            "considerar casetas, combustible, tráfico, rendimiento del vehículo, seguro de carga, "
+            "maniobras y restricciones para unidades pesadas."
         )
 
 
@@ -638,14 +619,9 @@ elif pagina == "Calcular ruta y costo":
 # -----------------------------
 
 elif pagina == "Registro de envíos":
-    st.markdown(
-        """
-        <div class="title-box">
-            <h1>Registro de envíos</h1>
-            <p>Captura información del cliente y del paquete</p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    encabezado(
+        "Registro de envíos",
+        "Captura información del cliente y del paquete"
     )
 
     st.info(
@@ -701,7 +677,7 @@ elif pagina == "Registro de envíos":
             st.success("Envío registrado correctamente")
 
     if st.session_state.envios:
-        st.markdown("### Últimos envíos registrados")
+        st.subheader("Últimos envíos registrados")
         df_envios = pd.DataFrame(st.session_state.envios)
         st.dataframe(df_envios, use_container_width=True)
 
@@ -722,14 +698,9 @@ elif pagina == "Registro de envíos":
 # -----------------------------
 
 elif pagina == "Historial logístico":
-    st.markdown(
-        """
-        <div class="title-box">
-            <h1>Historial logístico</h1>
-            <p>Resumen de envíos registrados durante la sesión</p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    encabezado(
+        "Historial logístico",
+        "Resumen de envíos registrados durante la sesión"
     )
 
     if st.session_state.envios:
@@ -758,10 +729,10 @@ elif pagina == "Historial logístico":
         with col5:
             st.metric("Cancelados", cancelados)
 
-        st.markdown("### Tabla de envíos")
+        st.subheader("Tabla de envíos")
         st.dataframe(df_envios, use_container_width=True)
 
-        st.markdown("### Resumen por estado")
+        st.subheader("Resumen por estado")
 
         resumen_estado = df_envios["Estado"].value_counts().reset_index()
         resumen_estado.columns = ["Estado", "Cantidad"]
@@ -789,78 +760,60 @@ elif pagina == "Historial logístico":
 # -----------------------------
 
 elif pagina == "Acerca del proyecto":
-    st.markdown(
-        """
-        <div class="title-box">
-            <h1>Acerca del proyecto</h1>
-            <p>Información general del prototipo académico</p>
-        </div>
-        """,
-        unsafe_allow_html=True
+    encabezado(
+        "Acerca del proyecto",
+        "Información general del prototipo académico"
     )
 
-    st.markdown(
-        """
-        <div class="main-card">
-            <h3>Nombre del proyecto</h3>
-            <p><b>Logistics Pro: Sistema web para la planeación de rutas logísticas</b></p>
+    st.markdown('<div class="card">', unsafe_allow_html=True)
 
-            <h3>Descripción</h3>
-            <p>
-            Logistics Pro es un prototipo de aplicación web desarrollado con Python para apoyar
-            la planeación de entregas logísticas. La aplicación permite calcular una ruta entre
-            dos ubicaciones, visualizarla en un mapa y estimar el costo del envío.
-            </p>
+    st.subheader("Nombre del proyecto")
+    st.write("**Logistics Pro: Sistema web para la planeación de rutas logísticas**")
 
-            <h3>Alcance del prototipo</h3>
-            <p>
-            El sistema permite realizar estimaciones básicas de distancia, tiempo y costo.
-            También permite registrar envíos de manera simulada durante la sesión de uso.
-            </p>
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.markdown("### Tecnologías utilizadas")
-
+    st.subheader("Descripción")
     st.write(
-        "- Python\n"
-        "- Streamlit\n"
-        "- Folium\n"
-        "- OpenStreetMap\n"
-        "- OSRM\n"
-        "- Pandas"
+        "Logistics Pro es un prototipo de aplicación web desarrollado con Python para apoyar "
+        "la planeación de entregas logísticas. La aplicación permite calcular una ruta entre "
+        "dos ubicaciones, visualizarla en un mapa y estimar el costo del envío."
     )
 
-    st.markdown("### Funcionamiento del registro de envíos")
+    st.subheader("Alcance del prototipo")
+    st.write(
+        "El sistema permite realizar estimaciones básicas de distancia, tiempo y costo. "
+        "También permite registrar envíos de manera simulada durante la sesión de uso."
+    )
 
+    st.markdown('</div>', unsafe_allow_html=True)
+
+    st.subheader("Tecnologías utilizadas")
+    st.write("- Python")
+    st.write("- Streamlit")
+    st.write("- Folium")
+    st.write("- OpenStreetMap")
+    st.write("- OSRM")
+    st.write("- Pandas")
+
+    st.subheader("Funcionamiento del registro de envíos")
     st.write(
         "La sección de registro de envíos almacena la información durante la sesión activa "
         "de la aplicación. Para conservar el historial, el usuario puede descargar los datos "
         "en formato CSV."
     )
 
-    st.markdown("### Limitaciones")
+    st.subheader("Limitaciones")
+    st.write("- No considera tráfico en tiempo real.")
+    st.write("- No calcula casetas de cobro.")
+    st.write("- No guarda la información en una base de datos permanente.")
+    st.write("- No valida restricciones reales para tráileres o carga pesada.")
+    st.write("- El costo es únicamente una estimación académica.")
 
-    st.write(
-        "- No considera tráfico en tiempo real.\n"
-        "- No calcula casetas de cobro.\n"
-        "- No guarda la información en una base de datos permanente.\n"
-        "- No valida restricciones reales para tráileres o carga pesada.\n"
-        "- El costo es únicamente una estimación académica."
-    )
-
-    st.markdown("### Mejoras futuras")
-
-    st.write(
-        "- Agregar inicio de sesión para usuarios.\n"
-        "- Guardar envíos en una base de datos.\n"
-        "- Generar reportes en PDF.\n"
-        "- Calcular rutas con múltiples paradas.\n"
-        "- Agregar cálculo de combustible y casetas.\n"
-        "- Agregar dashboard administrativo."
-    )
+    st.subheader("Mejoras futuras")
+    st.write("- Agregar inicio de sesión para usuarios.")
+    st.write("- Guardar envíos en una base de datos.")
+    st.write("- Generar reportes en PDF.")
+    st.write("- Calcular rutas con múltiples paradas.")
+    st.write("- Agregar cálculo de combustible y casetas.")
+    st.write("- Agregar dashboard administrativo.")
 
 
 # -----------------------------
@@ -879,4 +832,4 @@ st.markdown(
 
 # ruta cd "C:\Users\OnePiece\Documents\Freddy\UTC\Programas Python\Proyecto Logistica"
 # python -m streamlit run App.py
-# https://logistics-pro-gfm3txkb6l4vdkcgxhs.streamlit.app
+# https://logistics-pro-gfm3txxk6b6l4vdkcgxhss.streamlit.app/
