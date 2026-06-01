@@ -6,14 +6,19 @@ import requests
 import pandas as pd
 from datetime import datetime
 
+# -----------------------------
+# CONFIGURACIÓN GENERAL
+# -----------------------------
+
 st.set_page_config(
     page_title="Logistics Pro",
     page_icon="🌸",
-    layout="wide"
+    layout="centered",
+    initial_sidebar_state="collapsed"
 )
 
 # -----------------------------
-# ESTILO VISUAL FEMENINO
+# ESTILO VISUAL RESPONSIVO
 # -----------------------------
 
 st.markdown(
@@ -21,7 +26,7 @@ st.markdown(
     <style>
     .stApp {
         background: linear-gradient(135deg, #fff1f7 0%, #f6efff 45%, #eef7ff 100%);
-        color: #4a3f55;
+        color: #3f3448;
     }
 
     [data-testid="stSidebar"] {
@@ -38,26 +43,32 @@ st.markdown(
     }
 
     h2, h3 {
-        color: #7d4c98;
+        color: #4a3f55;
         font-weight: 700;
     }
 
+    p, label, span {
+        color: #3f3448;
+    }
+
     .main-card {
-        background-color: rgba(255, 255, 255, 0.85);
-        padding: 28px;
+        background-color: rgba(255, 255, 255, 0.97);
+        padding: 24px;
         border-radius: 24px;
         box-shadow: 0px 8px 24px rgba(155, 63, 115, 0.15);
         margin-bottom: 20px;
         border: 1px solid #f3d1e3;
+        color: #3f3448;
     }
 
     .soft-card {
-        background-color: rgba(255, 255, 255, 0.75);
-        padding: 22px;
+        background-color: rgba(255, 255, 255, 0.97);
+        padding: 20px;
         border-radius: 20px;
         box-shadow: 0px 6px 18px rgba(126, 87, 194, 0.12);
         border: 1px solid #ead7ff;
         margin-bottom: 15px;
+        color: #3f3448;
     }
 
     .title-box {
@@ -70,20 +81,20 @@ st.markdown(
     }
 
     .title-box h1 {
-        color: #ffffff;
-        font-size: 48px;
+        color: #ffffff !important;
+        font-size: 44px;
         margin-bottom: 5px;
     }
 
     .title-box p {
-        color: #ffffff;
+        color: #ffffff !important;
         font-size: 18px;
         margin-top: 0px;
     }
 
     .stButton > button {
         background: linear-gradient(90deg, #e879b9, #b279f2);
-        color: white;
+        color: white !important;
         border: none;
         border-radius: 16px;
         padding: 12px 28px;
@@ -93,26 +104,56 @@ st.markdown(
 
     .stButton > button:hover {
         background: linear-gradient(90deg, #d95fa6, #9d63df);
-        color: white;
+        color: white !important;
         border: none;
     }
 
     div[data-testid="stMetric"] {
-        background-color: rgba(255,255,255,0.8);
+        background-color: rgba(255,255,255,0.98);
         padding: 18px;
         border-radius: 18px;
         border: 1px solid #f3d1e3;
         box-shadow: 0px 5px 15px rgba(155, 63, 115, 0.12);
     }
 
+    div[data-testid="stMetricLabel"] p {
+        color: #6b5875 !important;
+        font-weight: 600;
+    }
+
+    div[data-testid="stMetricValue"] {
+        color: #9b3f73 !important;
+        font-weight: 800;
+    }
+
+    div[data-testid="stMetricValue"] * {
+        color: #9b3f73 !important;
+    }
+
+    .stTable * {
+        color: #3f3448 !important;
+    }
+
+    .stDataFrame * {
+        color: #3f3448 !important;
+    }
+
     .stTextInput input, .stNumberInput input, .stTextArea textarea {
         border-radius: 12px;
         border: 1px solid #e7b6d0;
+        color: #3f3448 !important;
+        background-color: #ffffff !important;
     }
 
     div[data-baseweb="select"] > div {
         border-radius: 12px;
         border-color: #e7b6d0;
+        background-color: #ffffff !important;
+        color: #3f3448 !important;
+    }
+
+    div[data-baseweb="select"] span {
+        color: #3f3448 !important;
     }
 
     .footer {
@@ -120,6 +161,69 @@ st.markdown(
         color: #7d4c98;
         font-size: 14px;
         margin-top: 30px;
+    }
+
+    iframe {
+        border-radius: 18px;
+    }
+
+    /* Ajustes especiales para celular */
+    @media only screen and (max-width: 768px) {
+        .block-container {
+            padding-left: 1rem !important;
+            padding-right: 1rem !important;
+            padding-top: 1rem !important;
+            max-width: 100% !important;
+        }
+
+        .title-box {
+            padding: 18px;
+            border-radius: 18px;
+        }
+
+        .title-box h1 {
+            font-size: 30px !important;
+        }
+
+        .title-box p {
+            font-size: 14px !important;
+        }
+
+        .main-card {
+            padding: 18px;
+            border-radius: 18px;
+        }
+
+        .soft-card {
+            padding: 16px;
+            border-radius: 16px;
+        }
+
+        div[data-testid="stMetric"] {
+            margin-bottom: 12px;
+        }
+
+        div[data-testid="column"] {
+            width: 100% !important;
+            flex: 1 1 100% !important;
+            min-width: 100% !important;
+        }
+
+        h1 {
+            font-size: 32px !important;
+        }
+
+        h2 {
+            font-size: 26px !important;
+        }
+
+        h3 {
+            font-size: 22px !important;
+        }
+
+        iframe {
+            width: 100% !important;
+        }
     }
     </style>
     """,
@@ -152,7 +256,7 @@ def obtener_coordenadas(lugar):
         if ubicacion:
             return ubicacion.latitude, ubicacion.longitude
         return None
-    except:
+    except Exception:
         return None
 
 
@@ -180,7 +284,7 @@ def obtener_ruta(origen_coord, destino_coord):
                 return distancia_km, duracion_min, coordenadas
 
         return None
-    except:
+    except Exception:
         return None
 
 
@@ -213,8 +317,8 @@ def costo_extra_por_carga(tipo_carga):
 def calcular_costo(distancia_km, tipo_unidad, tipo_carga, peso_kg, prioridad):
     costo_km = costo_base_por_unidad(tipo_unidad)
     costo_carga = costo_extra_por_carga(tipo_carga)
-
     costo_peso = peso_kg * 4
+
     subtotal = (distancia_km * costo_km) + costo_carga + costo_peso
 
     if prioridad == "Normal":
@@ -227,8 +331,11 @@ def calcular_costo(distancia_km, tipo_unidad, tipo_carga, peso_kg, prioridad):
         incremento = 0
 
     total = subtotal + incremento
-
     return costo_km, costo_carga, costo_peso, incremento, total
+
+
+def convertir_envios_csv(df):
+    return df.to_csv(index=False).encode("utf-8")
 
 
 # -----------------------------
@@ -517,7 +624,7 @@ elif pagina == "Calcular ruta y costo":
 
         st.markdown("### Mapa de la ruta sugerida")
 
-        st_folium(mapa, width=1200, height=600)
+        st_folium(mapa, height=450, use_container_width=True)
 
         st.info(
             "Nota: El costo mostrado es una estimación académica. En una empresa real "
@@ -541,13 +648,18 @@ elif pagina == "Registro de envíos":
         unsafe_allow_html=True
     )
 
+    st.info(
+        "Los envíos registrados se guardan durante la sesión actual. "
+        "Puedes descargarlos en CSV para conservar el historial."
+    )
+
     with st.form("formulario_envio"):
         col1, col2 = st.columns(2)
 
         with col1:
             cliente = st.text_input("Nombre del cliente")
             telefono = st.text_input("Teléfono del cliente")
-            guia = st.text_input("Número de guía", "LN-001")
+            guia = st.text_input("Número de guía", "LP-001")
             origen_registro = st.text_input("Origen del envío", "Saltillo, Coahuila")
 
         with col2:
@@ -592,6 +704,15 @@ elif pagina == "Registro de envíos":
         st.markdown("### Últimos envíos registrados")
         df_envios = pd.DataFrame(st.session_state.envios)
         st.dataframe(df_envios, use_container_width=True)
+
+        csv = convertir_envios_csv(df_envios)
+
+        st.download_button(
+            label="Descargar historial en CSV",
+            data=csv,
+            file_name="historial_envios_logistics_pro.csv",
+            mime="text/csv"
+        )
     else:
         st.info("Aún no hay envíos registrados.")
 
@@ -618,11 +739,12 @@ elif pagina == "Historial logístico":
         pendientes = len(df_envios[df_envios["Estado"] == "Pendiente"])
         en_ruta = len(df_envios[df_envios["Estado"] == "En ruta"])
         entregados = len(df_envios[df_envios["Estado"] == "Entregado"])
+        cancelados = len(df_envios[df_envios["Estado"] == "Cancelado"])
 
-        col1, col2, col3, col4 = st.columns(4)
+        col1, col2, col3, col4, col5 = st.columns(5)
 
         with col1:
-            st.metric("Total de envíos", total_envios)
+            st.metric("Total", total_envios)
 
         with col2:
             st.metric("Pendientes", pendientes)
@@ -633,8 +755,10 @@ elif pagina == "Historial logístico":
         with col4:
             st.metric("Entregados", entregados)
 
-        st.markdown("### Tabla de envíos")
+        with col5:
+            st.metric("Cancelados", cancelados)
 
+        st.markdown("### Tabla de envíos")
         st.dataframe(df_envios, use_container_width=True)
 
         st.markdown("### Resumen por estado")
@@ -643,6 +767,15 @@ elif pagina == "Historial logístico":
         resumen_estado.columns = ["Estado", "Cantidad"]
 
         st.table(resumen_estado)
+
+        csv = convertir_envios_csv(df_envios)
+
+        st.download_button(
+            label="Descargar historial en CSV",
+            data=csv,
+            file_name="historial_envios_logistics_pro.csv",
+            mime="text/csv"
+        )
 
     else:
         st.info(
@@ -700,6 +833,14 @@ elif pagina == "Acerca del proyecto":
         "- Pandas"
     )
 
+    st.markdown("### Funcionamiento del registro de envíos")
+
+    st.write(
+        "La sección de registro de envíos almacena la información durante la sesión activa "
+        "de la aplicación. Para conservar el historial, el usuario puede descargar los datos "
+        "en formato CSV."
+    )
+
     st.markdown("### Limitaciones")
 
     st.write(
@@ -721,6 +862,11 @@ elif pagina == "Acerca del proyecto":
         "- Agregar dashboard administrativo."
     )
 
+
+# -----------------------------
+# PIE DE PÁGINA
+# -----------------------------
+
 st.markdown(
     """
     <div class="footer">
@@ -733,3 +879,4 @@ st.markdown(
 
 # ruta cd "C:\Users\OnePiece\Documents\Freddy\UTC\Programas Python\Proyecto Logistica"
 # python -m streamlit run App.py
+# https://logistics-pro-gfm3txkb6l4vdkcgxhs.streamlit.app
